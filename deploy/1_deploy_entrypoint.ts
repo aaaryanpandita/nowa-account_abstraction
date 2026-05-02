@@ -11,7 +11,7 @@ const deployEntryPoint: DeployFunction = async function (hre: HardhatRuntimeEnvi
       from,
       args: [],
       gasLimit: 6e6,
-      deterministicDeployment: process.env.SALT ?? true,
+      deterministicDeployment: false,  // ← skip CREATE2 proxy, use normal deploy
       log: true
     })
   console.log('==entrypoint addr=', ret.address)

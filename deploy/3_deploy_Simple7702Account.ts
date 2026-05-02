@@ -15,7 +15,7 @@ const deploySimple7702Account: DeployFunction = async function (hre: HardhatRunt
       from,
       args: [entryPointAddress],
       gasLimit: 6e6,
-      deterministicDeployment: true,
+      deterministicDeployment: false,
       log: true
     })
 }

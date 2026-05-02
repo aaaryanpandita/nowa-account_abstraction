@@ -15,14 +15,14 @@ const mnemonicFileName = process.env.MNEMONIC_FILE!
 let mnemonic = 'test '.repeat(11) + 'junk'
 if (fs.existsSync(mnemonicFileName)) { mnemonic = fs.readFileSync(mnemonicFileName, 'ascii') }
 
-function getNetwork1 (url: string): { url: string, accounts: { mnemonic: string } } {
+function getNetwork1(url: string): { url: string, accounts: { mnemonic: string } } {
   return {
     url,
     accounts: { mnemonic }
   }
 }
 
-function getNetwork (name: string): { url: string, accounts: { mnemonic: string } } {
+function getNetwork(name: string): { url: string, accounts: { mnemonic: string } } {
   return getNetwork1(`https://${name}.infura.io/v3/${process.env.INFURA_ID}`)
   // return getNetwork1(`wss://${name}.infura.io/ws/v3/${process.env.INFURA_ID}`)
 }
@@ -56,8 +56,14 @@ const config: HardhatUserConfig = {
     }
   },
   networks: {
+    nowa: {
+      url: 'https://node2.nowa.finance',
+      chainId: 262144,
+      accounts: [`0x4a11810d3ac4588b5556762d69a3a88db464d865c86139f68b62a194547896d1`],
+      // @ts-ignore
+      deterministicDeployment: false,
+    },
     dev: { url: 'http://localhost:8545' },
-    // github action starts localgeth service, for gas calculations
     localgeth: { url: 'http://localgeth:8545' },
     sepolia: getNetwork('sepolia'),
     proxy: getNetwork1('http://localhost:8545')
